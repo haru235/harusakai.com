@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const REACTIONS = ["hop", "spin", "wiggle", "flip", "heart"] as const;
+const REACTIONS = ["hop", "wiggle", "flip", "heart"] as const;
 type Reaction = (typeof REACTIONS)[number];
 
 const SOUNDS = ["mrrp", "meow", "nya", "purr", "mew"];
