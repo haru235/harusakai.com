@@ -21,10 +21,13 @@ src/
     ContactForm.tsx       Contact form (client component)
     HeaderCat.tsx         Logo cat; reacts randomly when clicked
     ScrollCat.tsx         Kitten that walks the header as you scroll (runs, sits, sleeps)
-    Kitten.tsx            The kitten's SVG poses
+    Kitten.tsx            The kitten's poses (pictures in public/images/kitten/)
 public/
   Haru-Sakai-Resume.pdf   Résumé (also served at /resume and the old /resume.pdf)
   images/cat.png          The logo cat
+  images/kitten/          Walking kitten poses: silhouettes from Logos by Nick's free
+                          "26 Vector Cat Silhouettes" (public domain sources, no
+                          attribution required), tinted gray
   images/projects/        Project screenshots
 ```
 

@@ -109,21 +109,36 @@ body {
 .scroll-cat-body {
   position: absolute;
   bottom: 0;
-  left: calc(var(--progress, 0) * (100% - 28px));
-  width: 28px;
+  left: calc(var(--progress, 0) * (100% - 24px));
+  width: 24px;
+  height: 20px;
 }
 .scroll-cat[data-dir="left"] .scroll-cat-flip {
   transform: scaleX(-1);
 }
 
-/* Walking: alternate the two leg positions and bob a little. */
-.kitten-legs-b { opacity: 0; }
-.scroll-cat[data-pose="walk"] .kitten-legs-a { animation: kitten-step 0.32s steps(1) infinite; }
-.scroll-cat[data-pose="walk"] .kitten-legs-b { animation: kitten-step 0.32s steps(1) infinite reverse; }
+.kitten {
+  position: relative;
+  width: 24px;
+  height: 20px;
+}
+.kitten-pose {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  max-width: none;
+  visibility: hidden;
+}
+.kitten-pose[data-shown="true"] {
+  visibility: visible;
+}
+
+/* Walking: a little bob. */
 .scroll-cat[data-pose="walk"] .scroll-cat-body { animation: cat-bob 0.32s ease-in-out infinite; }
 /* Running: faster bob, leaning forward. */
 .scroll-cat[data-pose="run"] .scroll-cat-body { animation: cat-bob 0.16s ease-in-out infinite; }
-.scroll-cat[data-pose="run"] svg { transform: rotate(4deg); transform-origin: 50% 100%; }
+.scroll-cat[data-pose="run"] .kitten { transform: rotate(4deg); transform-origin: 50% 100%; }
 
 .kitten-zzz {
   position: absolute;
@@ -139,10 +154,6 @@ body {
   right: 22px;
 }
 
-@keyframes kitten-step {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-}
 @keyframes cat-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-1.5px); }
@@ -156,8 +167,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [class^="cat-react-"],
   .scroll-cat .scroll-cat-body,
-  .scroll-cat .kitten-legs-a,
-  .scroll-cat .kitten-legs-b,
   .kitten-zzz {
     animation: none !important;
   }
