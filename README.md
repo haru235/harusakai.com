@@ -13,7 +13,7 @@ src/
     page.tsx              The single page (hero, experience, work, about, contact)
     layout.tsx            Fonts, metadata, Vercel Analytics and Speed Insights
     globals.css           Theme colors (dark, blue accent) and base styles
-    icon.svg              Favicon
+    icon.png              Favicon (the cat)
     api/send/route.ts     Contact form endpoint (sends mail through Resend)
   components/
     Section.tsx           Numbered section wrapper

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { Mono, Section } from "@/components/Section";
 import { Work } from "@/components/Work";
@@ -22,8 +23,9 @@ export default function Home() {
 
       <header className="sticky top-0 z-40 border-b border-line/60 bg-ink/85 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="#top" className="text-sm font-medium">
-            Haru Sakai<span className="text-accent">.</span>
+          <a href="#top" className="flex items-center gap-2.5 text-sm font-medium">
+            <Image src="/images/cat.png" alt="" width={30} height={21} priority />
+            Haru Sakai
           </a>
           <nav aria-label="Sections">
             <ul className="flex gap-5 text-sm text-soft">
