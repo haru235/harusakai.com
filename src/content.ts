@@ -136,7 +136,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Frontend", items: ["React", "Next.js", "Web Components", "Bootstrap", "Tailwind CSS", "Flutter"] },
   { group: "Cloud and DevOps", items: ["Azure Functions", "Application Insights", "Azure DevOps", "Vercel"] },
   { group: "Testing", items: ["NUnit", "Karma", "Selenium", "SpecFlow"] },
-  { group: "Tools", items: ["Visual Studio", "ReSharper", "Git", "GitHub", "Claude Code", "Xcode"] },
+  { group: "Tools", items: ["Visual Studio", "ReSharper", "Git", "GitHub", "Claude Code"] },
 ];
 
 export const education = [
