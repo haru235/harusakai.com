@@ -135,9 +135,8 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Backend", items: [".NET", "ASP.NET Core MVC", "Razor", "Web API", "Entity Framework Core", "SQL Server", "Firebase"] },
   { group: "Frontend", items: ["React", "Next.js", "Web Components", "Bootstrap", "Tailwind CSS", "Flutter"] },
   { group: "Cloud and DevOps", items: ["Azure Functions", "Application Insights", "Azure DevOps", "Vercel"] },
-  { group: "AI", items: ["Claude Code", "Claude Code skills", "OpenAI API"] },
   { group: "Testing", items: ["NUnit", "Karma", "Selenium", "SpecFlow"] },
-  { group: "Tools", items: ["Visual Studio", "ReSharper", "Git", "GitHub", "Xcode"] },
+  { group: "Tools", items: ["Visual Studio", "ReSharper", "Git", "GitHub", "Claude Code", "Claude Code skills", "Xcode"] },
 ];
 
 export const education = [
