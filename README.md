@@ -1,0 +1,62 @@
+# harusakai.com
+
+Source for [harusakai.com](https://www.harusakai.com), the personal site of Haru Sakai, a full stack .NET developer.
+
+Built with Next.js (App Router), TypeScript and Tailwind CSS. Hosted on Vercel.
+
+## Layout
+
+```
+src/
+  content.ts              All site text: profile, experience, projects, skills, education
+  app/
+    page.tsx              The single page (hero, experience, work, about, contact)
+    layout.tsx            Fonts, metadata, Vercel Analytics and Speed Insights
+    globals.css           Theme colors (dark, blue accent) and base styles
+    icon.svg              Favicon
+    api/send/route.ts     Contact form endpoint (sends mail through Resend)
+  components/
+    Section.tsx           Numbered section wrapper
+    Work.tsx              Project list with the screenshot preview
+    ContactForm.tsx       Contact form (client component)
+public/
+  resume.pdf
+  images/projects/        Project screenshots
+```
+
+To change what the site says, edit `src/content.ts`. To add a project, add an entry to `projects` there and put its screenshot in `public/images/projects/`.
+
+## Run it locally
+
+Requires Node.js 20.9 or later.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+Other scripts:
+
+```bash
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint
+```
+
+## Contact form
+
+The form posts to `/api/send`, which validates the input and emails it to you with [Resend](https://resend.com). Replies go straight to the sender (`replyTo` is set to their address). A hidden honeypot field drops most bots.
+
+It needs three environment variables. Copy `.env.example` to `.env.local` for local testing, and add them in Vercel under Project → Settings → Environment Variables:
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | API key from the Resend dashboard |
+| `FROM_EMAIL` | Sender on a domain verified in Resend |
+| `MY_EMAIL` | Address that receives the messages |
+
+Without them the rest of the site works, and the form shows a short "not set up yet" message.
+
+## Deploy
+
+Pushes to `main` deploy automatically once the repo is imported into Vercel (framework preset: Next.js, no build settings to change).
