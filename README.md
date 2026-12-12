@@ -19,6 +19,9 @@ src/
     Section.tsx           Numbered section wrapper
     Work.tsx              Project list with the screenshot preview
     ContactForm.tsx       Contact form (client component)
+    HeaderCat.tsx         Logo cat; reacts randomly when clicked
+    ScrollCat.tsx         Kitten that walks the header as you scroll (runs, sits, sleeps)
+    Kitten.tsx            The kitten's SVG poses
 public/
   Haru-Sakai-Resume.pdf   Résumé (also served at /resume and the old /resume.pdf)
   images/projects/        Project screenshots

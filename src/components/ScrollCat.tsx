@@ -1,51 +1,80 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Kitten, type KittenPose } from "./Kitten";
+
+const RUN_SPEED = 2.2; // px per ms of scrolling that counts as running
+const STOP_AFTER = 180; // ms without scrolling before the kitten stops
+const SLEEP_AFTER = 4000; // ms without scrolling before it falls asleep
 
 /**
- * A small cat that walks along the bottom edge of the header as the page
- * scrolls: left edge at the top of the page, right edge at the bottom. It turns
- * around when you scroll back up and bobs while it's moving.
+ * A kitten that walks along the bottom edge of the header as the page scrolls:
+ * left edge at the top of the page, right edge at the bottom. It runs when you
+ * scroll fast, turns around when you scroll up, sits and looks back when it
+ * reaches the end, and falls asleep if you stop for a while.
  */
 export function ScrollCat() {
   const ref = useRef<HTMLDivElement>(null);
+  const [pose, setPose] = useState<KittenPose>("stand");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     let lastY = window.scrollY;
+    let lastT = performance.now();
     let stopTimer: ReturnType<typeof setTimeout> | undefined;
+    let sleepTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const progressOf = (y: number) => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      return max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    };
+
+    const rest = () => {
+      const atEnd = progressOf(window.scrollY) > 0.995;
+      // At the end it sits and looks back the way it came.
+      if (atEnd) el.dataset.dir = "left";
+      setPose(atEnd ? "sit" : "stand");
+      sleepTimer = setTimeout(() => setPose("sleep"), SLEEP_AFTER);
+    };
 
     const update = () => {
       const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      el.style.setProperty("--progress", progress.toFixed(4));
+      const now = performance.now();
+      el.style.setProperty("--progress", progressOf(y).toFixed(4));
       el.dataset.visible = String(y > 24);
+
       if (y !== lastY) {
+        const speed = Math.abs(y - lastY) / Math.max(1, now - lastT);
         el.dataset.dir = y < lastY ? "left" : "right";
-        el.dataset.walking = "true";
+        setPose(speed > RUN_SPEED ? "run" : "walk");
         clearTimeout(stopTimer);
-        stopTimer = setTimeout(() => (el.dataset.walking = "false"), 180);
+        clearTimeout(sleepTimer);
+        stopTimer = setTimeout(rest, STOP_AFTER);
       }
       lastY = y;
+      lastT = now;
     };
 
     update();
+    rest();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       clearTimeout(stopTimer);
+      clearTimeout(sleepTimer);
     };
   }, []);
 
   return (
-    <div ref={ref} aria-hidden="true" className="scroll-cat" data-visible="false" data-dir="right">
+    <div ref={ref} aria-hidden="true" className="scroll-cat" data-visible="false" data-dir="right" data-pose={pose}>
       <div className="scroll-cat-body">
-        <Image src="/images/cat.png" alt="" width={21} height={15} className="scroll-cat-img" />
+        <div className="scroll-cat-flip">
+          <Kitten pose={pose} />
+        </div>
+        {pose === "sleep" && <span className="kitten-zzz">z</span>}
       </div>
     </div>
   );
