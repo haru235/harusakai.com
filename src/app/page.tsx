@@ -1,5 +1,6 @@
-import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
+import { HeaderCat } from "@/components/HeaderCat";
+import { ScrollCat } from "@/components/ScrollCat";
 import { Mono, Section, Tags } from "@/components/Section";
 import { Work } from "@/components/Work";
 import { education, experience, facts, profile, projects, skills } from "@/content";
@@ -22,11 +23,13 @@ export default function Home() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-line/60 bg-ink/85 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="#top" className="flex items-center gap-2.5 text-sm font-medium">
-            <Image src="/images/cat.png" alt="" width={30} height={21} priority />
-            Haru Sakai
-          </a>
+        <div className="relative mx-auto flex max-w-5xl items-center justify-between px-6 pt-4 pb-5">
+          <div className="flex items-center gap-2.5">
+            <HeaderCat />
+            <a href="#top" className="text-sm font-medium">
+              Haru Sakai
+            </a>
+          </div>
           <nav aria-label="Sections">
             <ul className="flex gap-5 text-sm text-soft">
               {nav.map((n) => (
@@ -38,6 +41,7 @@ export default function Home() {
               ))}
             </ul>
           </nav>
+          <ScrollCat />
         </div>
       </header>
 

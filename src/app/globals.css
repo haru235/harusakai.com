@@ -41,3 +41,75 @@ body {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/* Header cat: hops and shows a speech bubble when clicked. */
+.cat-hop {
+  animation: cat-hop 0.55s ease-out;
+}
+.cat-bubble {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  white-space: nowrap;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 8px;
+  pointer-events: none;
+  animation: cat-bubble 1.6s ease-out forwards;
+}
+
+@keyframes cat-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-8px) rotate(-8deg); }
+  60% { transform: translateY(0) rotate(0); }
+  75% { transform: translateY(-2px); }
+}
+@keyframes cat-bubble {
+  0% { opacity: 0; transform: translate(-50%, 4px) scale(0.8); }
+  15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -4px) scale(1); }
+}
+
+/* Scroll cat: walks along the bottom edge of the header. */
+.scroll-cat {
+  position: absolute;
+  inset-inline: 1.5rem;
+  bottom: 0;
+  height: 15px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.scroll-cat[data-visible="true"] {
+  opacity: 1;
+}
+.scroll-cat-body {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--progress, 0) * (100% - 21px));
+  width: 21px;
+}
+.scroll-cat[data-walking="true"] .scroll-cat-body {
+  animation: cat-bob 0.28s ease-in-out infinite;
+}
+.scroll-cat[data-dir="left"] .scroll-cat-img {
+  transform: scaleX(-1);
+}
+
+@keyframes cat-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-hop,
+  .scroll-cat[data-walking="true"] .scroll-cat-body {
+    animation: none;
+  }
+}
