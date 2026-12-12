@@ -16,7 +16,7 @@ src/
     icon.png              Favicon (the cat)
     api/send/route.ts     Contact form endpoint (sends mail through Resend)
   components/
-    Section.tsx           Numbered section wrapper
+    Section.tsx           Section wrapper with its heading, plus Tags
     Work.tsx              Project list with the screenshot preview
     ContactForm.tsx       Contact form (client component)
     HeaderCat.tsx         Logo cat; reacts randomly when clicked
@@ -24,6 +24,7 @@ src/
     Kitten.tsx            The kitten's SVG poses
 public/
   Haru-Sakai-Resume.pdf   Résumé (also served at /resume and the old /resume.pdf)
+  images/cat.png          The logo cat
   images/projects/        Project screenshots
 ```
 
