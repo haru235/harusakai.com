@@ -45,7 +45,6 @@ body {
 /* Header cat: reacts when clicked, with a speech bubble below it. */
 .cat-react-hop { animation: cat-hop 0.55s ease-out; }
 .cat-react-wiggle { animation: cat-wiggle 0.5s ease-in-out; }
-.cat-react-flip { animation: cat-flip 0.6s ease-in-out; }
 .cat-react-heart { animation: cat-hop 0.4s ease-out; }
 
 .cat-bubble {
@@ -70,9 +69,9 @@ body {
 }
 
 @keyframes cat-hop {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  30% { transform: translateY(-8px) rotate(-8deg); }
-  60% { transform: translateY(0) rotate(0); }
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+  60% { transform: translateY(0); }
   75% { transform: translateY(-2px); }
 }
 @keyframes cat-wiggle {
@@ -81,10 +80,6 @@ body {
   40% { transform: rotate(10deg); }
   60% { transform: rotate(-8deg); }
   80% { transform: rotate(5deg); }
-}
-@keyframes cat-flip {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(-1); }
 }
 @keyframes cat-bubble {
   0% { opacity: 0; transform: translate(-50%, 4px) scale(0.8); }
