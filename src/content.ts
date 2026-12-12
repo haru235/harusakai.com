@@ -15,7 +15,7 @@ export const profile = {
 
 /** The short facts panel beside the name. */
 export const facts: { label: string; value: string }[] = [
-  { label: "Now", value: ".NET developer, The Genesis Group" },
+  { label: "Now", value: "Full stack developer, The Genesis Group" },
   { label: "Stack", value: "C#, ASP.NET Core, SQL Server, TypeScript" },
   { label: "Education", value: "B.S. Computer Science, UT Tyler, 4.0" },
   { label: "Languages", value: "Japanese, English" },

@@ -29,7 +29,7 @@ export default function Home() {
           </a>
           <nav aria-label="Sections">
             <ul className="flex gap-5 text-sm text-soft">
-              {nav.map((n, i) => (
+              {nav.map((n) => (
                 <li key={n.href} className={n.label === "Experience" || n.label === "Stack" ? "hidden sm:block" : ""}>
                   <a href={n.href} className="hover:text-fg">
                     {n.label}
@@ -79,7 +79,7 @@ export default function Home() {
           </dl>
         </section>
 
-        <Section id="experience" index="01" title="Experience">
+        <Section id="experience" title="Experience">
           <ol className="border-t border-line">
             {experience.map((job) => (
               <li
@@ -103,11 +103,11 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section id="work" index="02" title="Selected work">
+        <Section id="work" title="Selected work">
           <Work projects={projects} />
         </Section>
 
-        <Section id="about" index="03" title="Stack and education">
+        <Section id="about" title="Stack and education">
           <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {skills.map((s) => (
               <div key={s.group}>
@@ -139,7 +139,7 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="contact" index="04" title="Contact">
+        <Section id="contact" title="Contact">
           <p className="mb-6 max-w-lg text-soft">
             If you&apos;d like to talk about a role or a project, send me a note here and I&apos;ll reply by
             email.

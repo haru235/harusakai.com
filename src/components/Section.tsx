@@ -2,19 +2,15 @@ import type { ReactNode } from "react";
 
 type Props = {
   id: string;
-  index: string;
   title: string;
   children: ReactNode;
 };
 
-/** A page section: a small number above a large heading, content below. */
-export function Section({ id, index, title, children }: Props) {
+/** A page section: a large heading with its content below. */
+export function Section({ id, title, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-line pt-8 pb-14">
-      <p className="font-mono text-xs text-faint" aria-hidden="true">
-        {index}
-      </p>
-      <h2 id={`${id}-title`} className="mt-1 mb-8 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-line pt-10 pb-14">
+      <h2 id={`${id}-title`} className="mb-8 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
         {title}
       </h2>
       {children}
