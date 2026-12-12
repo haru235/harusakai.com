@@ -7,7 +7,7 @@ export const profile = {
     "I build web applications end to end with C#, ASP.NET Core and TypeScript. I studied computer science at UT Tyler and speak Japanese and English.",
   location: "Tyler, TX",
   links: {
-    resume: "/resume.pdf",
+    resume: "/Haru-Sakai-Resume.pdf",
     github: "https://github.com/haru235",
     linkedin: "https://www.linkedin.com/in/haru-sakai/",
   },

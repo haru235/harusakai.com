@@ -20,11 +20,15 @@ src/
     Work.tsx              Project list with the screenshot preview
     ContactForm.tsx       Contact form (client component)
 public/
-  resume.pdf
+  Haru-Sakai-Resume.pdf   Résumé (also served at /resume and the old /resume.pdf)
   images/projects/        Project screenshots
 ```
 
 To change what the site says, edit `src/content.ts`. To add a project, add an entry to `projects` there and put its screenshot in `public/images/projects/`.
+
+## Update the résumé
+
+Replace `public/Haru-Sakai-Resume.pdf` with the new PDF, keeping the file name, and push. The quickest way without a local checkout is on GitHub: open `public/`, choose **Add file → Upload files**, drop in the new PDF with the same name, and commit. Vercel redeploys in about a minute.
 
 ## Run it locally
 
