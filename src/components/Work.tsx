@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Project } from "@/content";
+import { Tags } from "@/components/Section";
 
 /**
  * Project list. On wide screens the screenshot of the hovered (or focused)
@@ -14,7 +15,7 @@ export function Work({ projects }: { projects: Project[] }) {
   const current = projects[active];
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
       <ul className="border-t border-line">
         {projects.map((p, i) => {
           const isActive = i === active;
@@ -23,7 +24,7 @@ export function Work({ projects }: { projects: Project[] }) {
               key={p.title}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className={`-mx-3 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 border-b border-line px-3 py-4 transition-colors ${
+              className={`-mx-3 grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 border-b border-line px-3 py-4 transition-colors lg:rounded-lg ${
                 isActive ? "lg:bg-panel" : ""
               }`}
             >
@@ -36,7 +37,7 @@ export function Work({ projects }: { projects: Project[] }) {
                   <ProjectLinks project={p} />
                 </div>
                 <p className="mt-1 text-sm leading-relaxed text-soft">{p.summary}</p>
-                <p className="mt-2 font-mono text-xs text-faint">{p.stack.join(" · ")}</p>
+                <Tags items={p.stack} className="mt-3" />
                 <div className="mt-4 max-w-md overflow-hidden rounded-md border border-line lg:hidden">
                   <Image
                     src={p.image}
@@ -54,14 +55,14 @@ export function Work({ projects }: { projects: Project[] }) {
       </ul>
 
       <div className="hidden lg:block">
-        <div className="sticky top-24 overflow-hidden rounded-lg border border-line bg-panel">
+        <div className="sticky top-24 overflow-hidden rounded-xl border border-line bg-panel">
           <Image
             key={current.image}
             src={current.image}
             alt={`Screenshot of ${current.title}`}
-            width={600}
-            height={600}
-            sizes="18rem"
+            width={960}
+            height={720}
+            sizes="(min-width: 1024px) 480px, 1px"
             className="aspect-[4/3] w-full object-cover object-top"
           />
           <p className="border-t border-line px-3 py-2 font-mono text-xs text-faint">{current.title}</p>

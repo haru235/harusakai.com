@@ -4,7 +4,7 @@ export const profile = {
   name: "Haru Sakai",
   role: "Full stack .NET developer",
   intro:
-    "I build web applications end to end with C#, ASP.NET Core and TypeScript. I studied computer science at UT Tyler and speak Japanese and English.",
+    "I build web applications end to end with C#, ASP.NET Core and TypeScript, from the database to the screen.",
   location: "Tyler, TX",
   links: {
     resume: "/Haru-Sakai-Resume.pdf",
@@ -12,6 +12,15 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/haru-sakai/",
   },
 };
+
+/** The short facts panel beside the name. */
+export const facts: { label: string; value: string }[] = [
+  { label: "Now", value: ".NET developer, The Genesis Group" },
+  { label: "Stack", value: "C#, ASP.NET Core, SQL Server, TypeScript" },
+  { label: "Education", value: "B.S. Computer Science, UT Tyler, 4.0" },
+  { label: "Languages", value: "Japanese, English" },
+  { label: "Based in", value: "Tyler, TX" },
+];
 
 export type Job = {
   period: string;
@@ -121,13 +130,13 @@ export const projects: Project[] = [
   },
 ];
 
-export const skills: { group: string; items: string }[] = [
-  { group: "Languages", items: "C#, TypeScript, JavaScript, SQL, Python, Dart, Java, C++" },
-  { group: "Backend", items: ".NET, ASP.NET Core (MVC, Razor, Web API), Entity Framework Core, SQL Server, Firebase" },
-  { group: "Frontend", items: "React, Next.js, Web Components, Bootstrap, Tailwind CSS, Flutter" },
-  { group: "Cloud and DevOps", items: "Azure (Functions, Application Insights), Azure DevOps, Vercel" },
-  { group: "Testing", items: "NUnit, Karma, Selenium, SpecFlow" },
-  { group: "Tools", items: "Visual Studio, ReSharper, Git and GitHub, Xcode" },
+export const skills: { group: string; items: string[] }[] = [
+  { group: "Languages", items: ["C#", "TypeScript", "JavaScript", "SQL", "Python", "Dart", "Java", "C++"] },
+  { group: "Backend", items: [".NET", "ASP.NET Core MVC", "Razor", "Web API", "Entity Framework Core", "SQL Server", "Firebase"] },
+  { group: "Frontend", items: ["React", "Next.js", "Web Components", "Bootstrap", "Tailwind CSS", "Flutter"] },
+  { group: "Cloud and DevOps", items: ["Azure Functions", "Application Insights", "Azure DevOps", "Vercel"] },
+  { group: "Testing", items: ["NUnit", "Karma", "Selenium", "SpecFlow"] },
+  { group: "Tools", items: ["Visual Studio", "ReSharper", "Git", "GitHub", "Xcode"] },
 ];
 
 export const education = [

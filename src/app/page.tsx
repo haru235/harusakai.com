@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
-import { Mono, Section } from "@/components/Section";
+import { Mono, Section, Tags } from "@/components/Section";
 import { Work } from "@/components/Work";
-import { education, experience, profile, projects, skills } from "@/content";
+import { education, experience, facts, profile, projects, skills } from "@/content";
 
 const nav = [
   { href: "#experience", label: "Experience" },
   { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
+  { href: "#about", label: "Stack" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -30,7 +30,7 @@ export default function Home() {
           <nav aria-label="Sections">
             <ul className="flex gap-5 text-sm text-soft">
               {nav.map((n, i) => (
-                <li key={n.href} className={i < 2 ? "hidden sm:block" : ""}>
+                <li key={n.href} className={n.label === "Experience" || n.label === "Stack" ? "hidden sm:block" : ""}>
                   <a href={n.href} className="hover:text-fg">
                     {n.label}
                   </a>
@@ -42,24 +42,44 @@ export default function Home() {
       </header>
 
       <main id="main" className="mx-auto max-w-5xl px-6">
-        <section id="top" className="pt-20 pb-24 md:pt-28 md:pb-32">
-          <p className="flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-faint uppercase">
-            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            {profile.role}
-          </p>
-          <h1 className="mt-5 text-6xl font-medium tracking-[-0.04em] sm:text-7xl md:text-8xl">{profile.name}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">{profile.intro}</p>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <HeroLink href={profile.links.resume}>Résumé</HeroLink>
-            <HeroLink href={profile.links.github}>GitHub</HeroLink>
-            <HeroLink href={profile.links.linkedin}>LinkedIn</HeroLink>
-            <HeroLink href="#contact" internal>
-              Email
-            </HeroLink>
-          </ul>
+        <section
+          id="top"
+          className="grid items-end gap-10 pt-16 pb-20 md:pt-24 md:pb-24 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14"
+        >
+          <div>
+            <p className="flex items-center gap-2 font-mono text-xs tracking-[0.08em] text-faint uppercase">
+              <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {profile.role}
+            </p>
+            <h1 className="mt-5 text-6xl font-medium tracking-[-0.04em] sm:text-7xl md:text-8xl">{profile.name}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">{profile.intro}</p>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <HeroLink href={profile.links.resume}>Résumé</HeroLink>
+              <HeroLink href={profile.links.github}>GitHub</HeroLink>
+              <HeroLink href={profile.links.linkedin}>LinkedIn</HeroLink>
+              <HeroLink href="#contact" internal>
+                Email
+              </HeroLink>
+            </ul>
+          </div>
+          <dl className="rounded-xl border border-line bg-panel px-5 py-1">
+            {facts.map((f, i) => (
+              <div
+                key={f.label}
+                className={`grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 py-3 text-sm ${
+                  i < facts.length - 1 ? "border-b border-line" : ""
+                }`}
+              >
+                <dt>
+                  <Mono className="uppercase">{f.label}</Mono>
+                </dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <Section id="experience" index="01" label="Experience">
+        <Section id="experience" index="01" title="Experience">
           <ol className="border-t border-line">
             {experience.map((job) => (
               <li
@@ -72,7 +92,7 @@ export default function Home() {
                     {job.title}
                     <span className="font-normal text-soft">, {job.org}</span>
                   </h3>
-                  <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-soft">
+                  <ul className="mt-2 max-w-3xl space-y-1.5 text-sm leading-relaxed text-soft">
                     {job.points.map((pt) => (
                       <li key={pt}>{pt}</li>
                     ))}
@@ -83,53 +103,43 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section id="work" index="02" label="Work">
+        <Section id="work" index="02" title="Selected work">
           <Work projects={projects} />
         </Section>
 
-        <Section id="about" index="03" label="About">
-          <div>
-            <div className="space-y-10">
-              <div>
-                <h3 className="mb-4 text-sm font-medium">Stack</h3>
-                <dl className="grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
-                  {skills.map((s) => (
-                    <div key={s.group}>
-                      <dt>
-                        <Mono>{s.group}</Mono>
-                      </dt>
-                      <dd className="mt-1 leading-relaxed text-soft">{s.items}</dd>
-                    </div>
-                  ))}
-                </dl>
+        <Section id="about" index="03" title="Stack and education">
+          <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((s) => (
+              <div key={s.group}>
+                <dt className="mb-2.5">
+                  <Mono className="uppercase">{s.group}</Mono>
+                </dt>
+                <dd>
+                  <Tags items={s.items} />
+                </dd>
               </div>
-              <div>
-                <h3 className="mb-4 text-sm font-medium">Education</h3>
-                <ul className="space-y-4 text-sm">
-                  {education.map((e) => (
-                    <li key={e.school} className="grid gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
-                      <Mono className="pt-0.5">{e.period}</Mono>
-                      <div>
-                        <p>
-                          {e.school}
-                          <span className="text-soft">, {e.detail}</span>
-                        </p>
-                        {e.notes.length > 0 && <p className="mt-1 text-soft">{e.notes.join(" · ")}</p>}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="text-sm text-soft">
-                <Mono>Spoken</Mono>
-                <br />
-                Japanese (native), English (fluent)
-              </p>
-            </div>
-          </div>
+            ))}
+          </dl>
+          <ul className="mt-12 border-t border-line">
+            {education.map((e) => (
+              <li
+                key={e.school}
+                className="grid gap-x-6 gap-y-1 border-b border-line py-5 text-sm sm:grid-cols-[8rem_minmax(0,1fr)]"
+              >
+                <Mono className="pt-0.5">{e.period}</Mono>
+                <div>
+                  <p className="text-base font-medium">
+                    {e.school}
+                    <span className="font-normal text-soft">, {e.detail}</span>
+                  </p>
+                  {e.notes.length > 0 && <p className="mt-1.5 text-soft">{e.notes.join(" · ")}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
 
-        <Section id="contact" index="04" label="Contact">
+        <Section id="contact" index="04" title="Contact">
           <p className="mb-6 max-w-lg text-soft">
             If you&apos;d like to talk about a role or a project, send me a note here and I&apos;ll reply by
             email.
