@@ -98,7 +98,7 @@ body {
   position: absolute;
   inset-inline: 1.5rem;
   bottom: 0;
-  height: 18px;
+  height: 19px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s;
@@ -109,8 +109,8 @@ body {
 .scroll-cat-body {
   position: absolute;
   bottom: 0;
-  left: calc(var(--progress, 0) * (100% - 33px));
-  width: 33px;
+  left: calc(var(--progress, 0) * (100% - 29px));
+  width: 29px;
 }
 .scroll-cat[data-dir="left"] .scroll-cat-flip {
   transform: scaleX(-1);

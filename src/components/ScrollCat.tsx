@@ -10,8 +10,8 @@ const SLEEP_AFTER = 4000; // ms without scrolling before it falls asleep
 /**
  * A kitten that walks along the bottom edge of the header as the page scrolls:
  * left edge at the top of the page, right edge at the bottom. It runs when you
- * scroll fast, turns around when you scroll up, sits and looks back when it
- * reaches the end, and falls asleep if you stop for a while.
+ * scroll fast, turns around when you scroll up, sits down when you stop (looking
+ * back if it's at the end), and falls asleep if you stop for a while.
  */
 export function ScrollCat() {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,11 +30,11 @@ export function ScrollCat() {
       return max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
     };
 
+    // When the scrolling stops it sits down, then falls asleep a while later.
+    // At the end of the page it also turns to look back the way it came.
     const rest = () => {
-      const atEnd = progressOf(window.scrollY) > 0.995;
-      // At the end it sits and looks back the way it came.
-      if (atEnd) el.dataset.dir = "left";
-      setPose(atEnd ? "sit" : "stand");
+      if (progressOf(window.scrollY) > 0.995) el.dataset.dir = "left";
+      setPose("sit");
       sleepTimer = setTimeout(() => setPose("sleep"), SLEEP_AFTER);
     };
 
