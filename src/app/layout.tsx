@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -32,6 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Analytics />
         <SpeedInsights />
+        {/* ConvoCraft chat bubble, answering visitors' questions about me. Loads once the page is idle. */}
+        <Script src="https://convocraft.harusakai.com/embed.js" data-bot="LPZ4Y-D2Q8el" strategy="lazyOnload" />
       </body>
     </html>
   );
