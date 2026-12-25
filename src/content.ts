@@ -86,11 +86,11 @@ export const projects: Project[] = [
     year: "2024",
     title: "ConvoCraft",
     summary:
-      "A context-aware chatbot. Add context from text or a URL, chat in several languages.",
+      "Build a chatbot that answers from your own notes, web pages and files, then add it to any website with one line of code. The chat bubble on this page runs on it.",
     stack: ["Next.js", "OpenAI", "Supabase", "Firebase"],
-    image: "/images/projects/6.png",
+    image: "/images/projects/convocraft.jpg",
     code: "https://github.com/haru235/ai-chatbot",
-    live: "https://ai-chatbot-alpha-five.vercel.app",
+    live: "https://convocraft.harusakai.com",
   },
   {
     year: "2024",
