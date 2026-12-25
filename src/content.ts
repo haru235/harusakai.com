@@ -74,16 +74,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     year: "2024",
-    title: "Flashcard SaaS",
-    summary:
-      "Generates study flashcards from any text, with sign-in and paid plans.",
-    stack: ["Next.js", "OpenAI", "Clerk", "Stripe", "Firebase"],
-    image: "/images/projects/7.png",
-    code: "https://github.com/haru235/flashcard-saas",
-    live: "https://flashcard-saas-psi.vercel.app",
-  },
-  {
-    year: "2024",
     title: "ConvoCraft",
     summary:
       "Build a chatbot that answers from your own notes, web pages and files, then add it to any website with one line of code. The chat bubble on this page runs on it.",
@@ -91,6 +81,16 @@ export const projects: Project[] = [
     image: "/images/projects/convocraft.jpg",
     code: "https://github.com/haru235/ai-chatbot",
     live: "https://convocraft.harusakai.com",
+  },
+  {
+    year: "2024",
+    title: "Flashcard SaaS",
+    summary:
+      "Generates study flashcards from any text, with sign-in and paid plans.",
+    stack: ["Next.js", "OpenAI", "Clerk", "Stripe", "Firebase"],
+    image: "/images/projects/7.png",
+    code: "https://github.com/haru235/flashcard-saas",
+    live: "https://flashcard-saas-psi.vercel.app",
   },
   {
     year: "2024",
