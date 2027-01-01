@@ -37,7 +37,8 @@ export const experience: Job[] = [
     org: "The Genesis Group",
     place: "Tyler, TX",
     points: [
-      "Build features end to end with C#, ASP.NET Core (MVC, Razor, Web API), Entity Framework Core, SQL Server and TypeScript.",
+      "Build and maintain features for eBonds, an electronic bail bond platform used by more than 100 jail facilities and 1,000 bond companies, with over $3 billion in bonds processed.",
+      "Work end to end with C#, ASP.NET Core (MVC, Razor, Web API), Entity Framework Core, SQL Server and TypeScript.",
       "Deploy to Azure and write automated tests with NUnit, Karma and Selenium, using Azure DevOps for source control and pipelines.",
     ],
   },
