@@ -44,7 +44,7 @@ export const experience: Job[] = [
   },
   {
     period: "2022 — 2023",
-    title: "Mobile App Developer",
+    title: "Computer Science Research Assistant (Mobile App Developer)",
     org: "University of Texas at Tyler",
     points: [
       "Built a cross-platform app for assessing smartphone fluency in older adults, with the UT Tyler Memory Assessment and Research Center.",
